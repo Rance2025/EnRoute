@@ -2,6 +2,8 @@
 
 本仓库是 `在途 EnRoute` 的前后端本地原型工程：前端应用使用 Vite + React + TypeScript 接入高德地图 JS API；后端服务使用 Python + FastAPI + SQLite 承载足迹数据导入、视口查询、抽稀和统计。当前阶段优先做好位置分页面的数据承载和地图体验。
 
+本仓库禁用 Superpowers。所有代理均不得加载或使用其插件和技能，即使已全局安装也不得使用。历史文档中要求使用 Superpowers 的指令一律失效。
+
 ## 协作流程：工单 → 独立 worktree → PR → 清理
 
 - 一切需求与修复（新功能、UI 调整、bug 修复、文档与共享文件维护）必须先在 GitHub Issues 提工单，写清目标、范围、验收标准；无工单不开工。
@@ -57,7 +59,8 @@ apps/
     src/enroute_api/ API、足迹导入、SQLite 查询、抽稀和统计
     tests/           后端契约测试
 docs/
-  superpowers/       设计说明和实施计划
+  plans/             实施计划
+  specs/             设计说明
 scripts/             仓库级启动、检查脚本
 tests/               仓库级工具测试
 external/            本地原始导入数据，不提交
