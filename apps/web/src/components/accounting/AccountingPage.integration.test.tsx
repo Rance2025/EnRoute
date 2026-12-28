@@ -82,7 +82,13 @@ describe('AccountingPage real data integration', () => {
     expect(screen.getByLabelText('金额')).toHaveValue('20.80')
   })
 
-  it('requests the latest imported month once when the untouched current month is empty', async () => {
+  it('requests the latest imported month once when the untouched current month is empty', async ({ onTestFinished }) => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    onTestFinished(() => {
+      vi.useRealTimers()
+    })
+    vi.setSystemTime(new Date(2026, 6, 15, 12))
+
     const fetcher = vi.fn(async () => jsonResponse(realisticAccountingDataset))
     const onRequestTimeRangeChange = vi.fn()
     vi.stubGlobal('fetch', fetcher)
