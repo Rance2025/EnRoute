@@ -16,6 +16,12 @@ data/         Local SQLite databases and persisted app data, ignored by git.
 output/       Local logs, PID files, screenshots, and runtime output, ignored by git.
 ```
 
+## Android footprint recorder design
+
+The [implementation guide and design index (中文)](docs/specs/footprint-recorder/README.md)
+collects the proposed Android recorder's data contracts, implementation sequence,
+and device validation plan. The current Web and API setup still uses imported footprints.
+
 ## Local setup
 
 Create `.env.local` in the project root:
